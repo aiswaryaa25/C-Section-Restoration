@@ -1,0 +1,53 @@
+2026-12-11 10:56:55.374783 INFO::Writing function arguments to log file
+2026-12-11 10:56:55.375039 DEBUG::Function arguments
+2026-12-11 10:56:55.375138 DEBUG::Output folder: ../Result/taxa/maaslin2/All_Age_group_ref_week6_Phylum
+2026-12-11 10:56:55.375232 DEBUG::Min Abundance: 0.000000
+2026-12-11 10:56:55.375325 DEBUG::Min Prevalence: 0.100000
+2026-12-11 10:56:55.375415 DEBUG::Normalization: TSS
+2026-12-11 10:56:55.375513 DEBUG::Transform: LOG
+2026-12-11 10:56:55.375601 DEBUG::Analysis method: LM
+2026-12-11 10:56:55.375691 DEBUG::Max significance: 0.100000
+2026-12-11 10:56:55.375783 DEBUG::Random effects: MouseID
+2026-12-11 10:56:55.375877 DEBUG::Fixed effects: BirthMode,Sex,Age_group
+2026-12-11 10:56:55.375966 DEBUG::Correction method: BH
+2026-12-11 10:56:55.376055 DEBUG::Standardize: TRUE
+2026-12-11 10:56:55.376143 DEBUG::Cores: 1
+2026-12-11 10:56:55.376228 INFO::Verifying options selected are valid
+2026-12-11 10:56:55.376406 INFO::Determining format of input files
+2026-12-11 10:56:55.376585 INFO::Input format is data samples as rows and metadata samples as rows
+2026-12-11 10:56:55.376842 DEBUG::A total of 280 samples were found in both the data and metadata
+2026-12-11 10:56:55.376928 DEBUG::Reordering data/metadata to use same sample ordering
+2026-12-11 10:56:55.377235 INFO::Formula for random effects: expr ~ (1 | MouseID)
+2026-12-11 10:56:55.377433 INFO::Formula for fixed effects: expr ~  BirthMode + Sex + Age_group
+2026-12-11 10:56:55.377817 INFO::Filter data based on min abundance and min prevalence
+2026-12-11 10:56:55.37798 INFO::Total samples in data: 280
+2026-12-11 10:56:55.378136 INFO::Min samples required with min abundance for a feature not to be filtered: 28.000000
+2026-12-11 10:56:55.378385 INFO::Total filtered features: 4
+2026-12-11 10:56:55.378559 INFO::Filtered feature names from abundance and prevalence filtering: b86ea15da80740e5f7f0305985aee440, X9ba7e9e65c3d380aeff46bf99b8fcec9, X5eb00136b8c688e7c3dd88c3de9ef157, X416f571f7ac0f9d12c08608f8d4e2c2a
+2026-12-11 10:56:55.37882 INFO::Total filtered features with variance filtering: 0
+2026-12-11 10:56:55.37899 INFO::Filtered feature names from variance filtering:
+2026-12-11 10:56:55.379144 INFO::Running selected normalization method: TSS
+2026-12-11 10:56:55.379566 INFO::Applying z-score to standardize continuous metadata
+2026-12-11 10:56:55.380452 INFO::Running selected transform method: LOG
+2026-12-11 10:56:55.38075 INFO::Running selected analysis method: LM
+2026-12-11 10:56:55.381008 INFO::Fitting model to feature number 1, X438fb020cf251f2c2f4e89552e4a78ff
+2026-12-11 10:56:55.403325 INFO::Fitting model to feature number 2, f27c18211f38a2b8824f2a0ffa75d352
+2026-12-11 10:56:55.419318 INFO::Fitting model to feature number 3, a48efa77549a0058f29816ef3038a36e
+2026-12-11 10:56:55.434437 INFO::Fitting model to feature number 4, X264d967e6d61a657b841b0165db6464d
+2026-12-11 10:56:55.449261 INFO::Fitting model to feature number 5, X5467dddfc6f0c07ff660f571f4d731ad
+2026-12-11 10:56:55.463845 INFO::Fitting model to feature number 6, X94e1ce4bbbed8aed7c95d0a0b492b4e9
+2026-12-11 10:56:55.478471 INFO::Fitting model to feature number 7, db35c906865fb1665ab2ed219d1e567e
+2026-12-11 10:56:55.493363 INFO::Fitting model to feature number 8, cd1032dccdcdadb3b177b8bfd184fe52
+2026-12-11 10:56:55.510233 INFO::Counting total values for each feature
+2026-12-11 10:56:55.51118 INFO::Writing filtered data to file ../Result/taxa/maaslin2/All_Age_group_ref_week6_Phylum/features/filtered_data.tsv
+2026-12-11 10:56:55.512441 INFO::Writing filtered, normalized data to file ../Result/taxa/maaslin2/All_Age_group_ref_week6_Phylum/features/filtered_data_norm.tsv
+2026-12-11 10:56:55.513609 INFO::Writing filtered, normalized, transformed data to file ../Result/taxa/maaslin2/All_Age_group_ref_week6_Phylum/features/filtered_data_norm_transformed.tsv
+2026-12-11 10:56:55.514877 WARNING::Deleting existing residuals file: ../Result/taxa/maaslin2/All_Age_group_ref_week6_Phylum/fits/residuals.rds
+2026-12-11 10:56:55.515218 INFO::Writing residuals to file ../Result/taxa/maaslin2/All_Age_group_ref_week6_Phylum/fits/residuals.rds
+2026-12-11 10:56:55.515869 WARNING::Deleting existing fitted file: ../Result/taxa/maaslin2/All_Age_group_ref_week6_Phylum/fits/fitted.rds
+2026-12-11 10:56:55.516147 INFO::Writing fitted values to file ../Result/taxa/maaslin2/All_Age_group_ref_week6_Phylum/fits/fitted.rds
+2026-12-11 10:56:55.516684 WARNING::Deleting existing ranef file: ../Result/taxa/maaslin2/All_Age_group_ref_week6_Phylum/fits/ranef.rds
+2026-12-11 10:56:55.517038 INFO::Writing extracted random effects to file ../Result/taxa/maaslin2/All_Age_group_ref_week6_Phylum/fits/ranef.rds
+2026-12-11 10:56:55.517448 INFO::Writing all results to file (ordered by increasing q-values): ../Result/taxa/maaslin2/All_Age_group_ref_week6_Phylum/all_results.tsv
+2026-12-11 10:56:55.518011 INFO::Writing the significant results (those which are less than or equal to the threshold of 0.100000 ) to file (ordered by increasing q-values): ../Result/taxa/maaslin2/All_Age_group_ref_week6_Phylum/significant_results.tsv
+2026-12-11 10:56:55.658725 WARNING::Input is a matrix, passing through as.data.frame() .
