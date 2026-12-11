@@ -2,7 +2,7 @@
 R scripts for analyzing microbiota, cytokines, hormones, transcriptome, adipose tissue, body weight, quantitative MRI, indirect calorimetry, and behavior across birthmode, age, and sex.
 
 | Folder | Contents | 
-| --- | --- | --- |
+| --- | --- |
 | Code/ | R Markdown files | 
 | Data/ | Original data and metadata | 
 | Result/ | All results | 
