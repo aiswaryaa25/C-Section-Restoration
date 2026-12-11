@@ -1,0 +1,123 @@
+2026-12-11 10:56:12.250312 INFO::Writing function arguments to log file
+2026-12-11 10:56:12.250563 DEBUG::Function arguments
+2026-12-11 10:56:12.250665 DEBUG::Output folder: ../Result/taxa/maaslin2/All_Age_group_Genus
+2026-12-11 10:56:12.25076 DEBUG::Min Abundance: 0.000000
+2026-12-11 10:56:12.25085 DEBUG::Min Prevalence: 0.100000
+2026-12-11 10:56:12.250938 DEBUG::Normalization: TSS
+2026-12-11 10:56:12.251026 DEBUG::Transform: LOG
+2026-12-11 10:56:12.251113 DEBUG::Analysis method: LM
+2026-12-11 10:56:12.251199 DEBUG::Max significance: 0.100000
+2026-12-11 10:56:12.251285 DEBUG::Random effects: MouseID
+2026-12-11 10:56:12.251374 DEBUG::Fixed effects: BirthMode,Sex,Age_group
+2026-12-11 10:56:12.251458 DEBUG::Correction method: BH
+2026-12-11 10:56:12.251544 DEBUG::Standardize: TRUE
+2026-12-11 10:56:12.251629 DEBUG::Cores: 1
+2026-12-11 10:56:12.251711 INFO::Verifying options selected are valid
+2026-12-11 10:56:12.251892 INFO::Determining format of input files
+2026-12-11 10:56:12.252081 INFO::Input format is data samples as rows and metadata samples as rows
+2026-12-11 10:56:12.252768 DEBUG::A total of 280 samples were found in both the data and metadata
+2026-12-11 10:56:12.252866 DEBUG::Reordering data/metadata to use same sample ordering
+2026-12-11 10:56:12.253537 INFO::Formula for random effects: expr ~ (1 | MouseID)
+2026-12-11 10:56:12.253764 INFO::Formula for fixed effects: expr ~  BirthMode + Sex + Age_group
+2026-12-11 10:56:12.254157 INFO::Filter data based on min abundance and min prevalence
+2026-12-11 10:56:12.254327 INFO::Total samples in data: 280
+2026-12-11 10:56:12.254485 INFO::Min samples required with min abundance for a feature not to be filtered: 28.000000
+2026-12-11 10:56:12.255321 INFO::Total filtered features: 80
+2026-12-11 10:56:12.255524 INFO::Filtered feature names from abundance and prevalence filtering: ecd300e1c863e28b5276a968b0a7a1f7, X3395727f09b2b379a3b5a5bb365cc9e1, X0f8f7561bbcf9b590305c2a14134aa3c, X0fdbbedd6cef715fe7af5822ac39b371, X8acdc05e74db1de2fa6eab95838e1b14, X430b0c81f624a46567471a8af42d32a2, d0c997195ef28ff23e7465c47d5fee8a, X392a5af74669188be606dfc476f9d30d, b86ea15da80740e5f7f0305985aee440, X9ba7e9e65c3d380aeff46bf99b8fcec9, X1cdedc5e590c48596c5815727eeabbfd, eaa93796c4869688aa64c958c491f7b7, X5467dddfc6f0c07ff660f571f4d731ad, a79a4e3f08683f5af3d624c17968fe22, a3972ca1bb189ff7071539c1b025a275, dec663d82dea3909ae5203f65f13b84a, d7181de3eb7abcde7caaa287c9cb3b7c, X672880bae3f73732780448099a22a17c, be73bd3ffe87b65f9ecc554a267151d1, f818992e2373ed805e8d2888164047a3, fc0bf037c7b99b96c77dd58b4338b8e6, X22c4fb238030115f953cb782e33266e2, X5eb00136b8c688e7c3dd88c3de9ef157, X416f571f7ac0f9d12c08608f8d4e2c2a, e6ba07fa40c92acb73ba0db7249e212e, X7b8f22f8f7f8d11f7f0eda46e8fc4a20, X8be1bed6bff27396daca0c3bbc37ce9a, a1a5c057f2e6cbac03e7436b807c3dce, X418dd1b96a79666fde09d9c323eda587, X134e1c859ff430e9a868dde840931a76, X340b7b2611e289dc7f6fb993a4efd9e8, aadc2c08c0f926688ebad3ac23a787af, ee98b803266fe9747ee045faffa7f24d, a060672c5d684036c67abcb7e08c7f6d, X4d6aee40de36a6dc84c89ee12410c7dd, X656da11eeb62676ba4ab15dceeb30e79, e70657609eb4ae57afe360e5ec01314c, X0ee9b88a9a8ea5c8b3b0cd26f956ec70, X5d5f6988be5f50f11092e05f4a87e8fe, X9ab7a59e0c96d954b23e5cade160dcfc, X86ae88df414b5a7e83b0165eeece4c81, f31cc594dfad2bdbae236d94d8fdd813, c8185b43be60c0306d0963c0883256b5, X17cff08d86eb22ae01fa383d67290907, X6075297080c6b17dd53eedfcb7a52289, X7cc9e88492b94217f49828a025ee9951, X587aa054941cc548428f29d9edefc3e6, ab03d864e6def3652b22b35c4ad2bded, X38a694061d639d530bfd1ce7a001d2ab, bd05e46fd6c467b7dced283ecab8cc9d, fe05a30ba9adf10af283862f5ae657d9, X8d5882a8fcf3b5a5571ff59b9fcc66c4, X66b550df6794c6a1248c0c8788acf873, X37237a5cae81eff49ca762077b5992b0, X1338cfd14f57d783e0f18e351ff9de4e, dfea2cf878ce4ab4814b0aae7d958983, X6cf17c0bfdd3c53959957209c1d3acaf, aa94acc7a25ce926e6bcd07cb04e493c, X01dc67b4aef1b0b287422ca5fbb9a29d, X5a121eabb107b6aa01b31bd91c884705, a6682f6d175048a17a70894629aad458, b0100aaf21b8e8017746615e734f2a42, X7c19ccf6a8e394ddf864cecdc2a1bad3, X4425490b13fa808c902df21d16590dd4, X845dcb18f4054a89a6786f9ec980e5db, b960d525471944accf624f2d444d1341, a9c6e3adf39b0c30884813d851d145da, X89fef0b5fac91eabc625b0530139833c, X796e801b1279ba8821b936a1393883d7, X7f73bc1398bd04add1a121d0314316b2, b6e52425d3ec38b0aba13d26db7cc37c, e31fe95a904f2be835cdeb5b4ac227cc, d43a73cf4b9c4fe2d4adb2ecb85fbda2, X817d85b29971b63620ae27927a4592af, b11b29184fc461b23893eb5e46fbd220, X3620e27f8bb8f093ed1070425f689a5b, X56822ebe4fd950418402cf55ebb52dc1, b9c81d884a0381524a7761512e686db4, X430dc9607f676e8267d4dc0d555b6a4c, X6e5f6ecde88226c1f9cc878df2f52750
+2026-12-11 10:56:12.256329 INFO::Total filtered features with variance filtering: 0
+2026-12-11 10:56:12.256521 INFO::Filtered feature names from variance filtering:
+2026-12-11 10:56:12.25669 INFO::Running selected normalization method: TSS
+2026-12-11 10:56:12.257659 INFO::Applying z-score to standardize continuous metadata
+2026-12-11 10:56:12.25864 INFO::Running selected transform method: LOG
+2026-12-11 10:56:12.25974 INFO::Running selected analysis method: LM
+2026-12-11 10:56:12.260037 INFO::Fitting model to feature number 1, X814a6491e4f2e054f75ffb9fa643f91f
+2026-12-11 10:56:12.276575 INFO::Fitting model to feature number 2, X968a697c6d9d2af8d415a6516efde56c
+2026-12-11 10:56:12.292649 INFO::Fitting model to feature number 3, X438fb020cf251f2c2f4e89552e4a78ff
+2026-12-11 10:56:12.3088 INFO::Fitting model to feature number 4, f27c18211f38a2b8824f2a0ffa75d352
+2026-12-11 10:56:12.330114 INFO::Fitting model to feature number 5, a1008f2cef2fbdb6e9e4d8e6baae6b6a
+2026-12-11 10:56:12.346342 INFO::Fitting model to feature number 6, a48efa77549a0058f29816ef3038a36e
+2026-12-11 10:56:12.361566 INFO::Fitting model to feature number 7, X264d967e6d61a657b841b0165db6464d
+2026-12-11 10:56:12.377358 INFO::Fitting model to feature number 8, c3342d2a9a35fb23f494d299efedfcb9
+2026-12-11 10:56:12.392717 INFO::Fitting model to feature number 9, X7c60bd2ffe3eed870549edc57875acf8
+2026-12-11 10:56:12.407993 INFO::Fitting model to feature number 10, X94e1ce4bbbed8aed7c95d0a0b492b4e9
+2026-12-11 10:56:12.423434 INFO::Fitting model to feature number 11, X428a6b3af0339c2456190db998ea95aa
+2026-12-11 10:56:12.439117 INFO::Fitting model to feature number 12, d8f099d313df42c4bd55367dfcba5b1e
+2026-12-11 10:56:12.455294 INFO::Fitting model to feature number 13, X82d35bf6c80d4316579bdbd8f8384ec8
+2026-12-11 10:56:12.471369 INFO::Fitting model to feature number 14, afaed5b814af8fdf712ee3a2f6e146ea
+2026-12-11 10:56:12.488075 INFO::Fitting model to feature number 15, X40d3ced278c1560950b676bcd978b0c7
+2026-12-11 10:56:12.504421 INFO::Fitting model to feature number 16, X6c6dc0a7cd6856d4d841ce4192a2a325
+2026-12-11 10:56:12.521074 INFO::Fitting model to feature number 17, c6fda4b9a67c5c303ab4f2116a1197e6
+2026-12-11 10:56:12.536886 INFO::Fitting model to feature number 18, X964f0f57f439850529c1c1c7881ebf95
+2026-12-11 10:56:12.558373 INFO::Fitting model to feature number 19, X684ec7bae4bb914632362dd52a015b02
+2026-12-11 10:56:12.573599 INFO::Fitting model to feature number 20, c0a64c29b86aa9015d95d6ac55f9ddaa
+2026-12-11 10:56:12.58906 INFO::Fitting model to feature number 21, X306e31ae31e2479962fd9f5e95660548
+2026-12-11 10:56:12.604555 INFO::Fitting model to feature number 22, X4cdfe4ce24f411be533e6d6e39f80f99
+2026-12-11 10:56:12.620404 INFO::Fitting model to feature number 23, db66ab43add889efc6f36d999d74bd9f
+2026-12-11 10:56:12.636071 INFO::Fitting model to feature number 24, X031576b29e776dff6924cd6319f5840f
+2026-12-11 10:56:12.651762 INFO::Fitting model to feature number 25, c4a7d3b208ece70a26268344fbb93c52
+2026-12-11 10:56:12.667818 INFO::Fitting model to feature number 26, X6b44f80875b0a520f1a73d534bc76eba
+2026-12-11 10:56:12.683838 INFO::Fitting model to feature number 27, db35c906865fb1665ab2ed219d1e567e
+2026-12-11 10:56:12.699293 INFO::Fitting model to feature number 28, X3ae2a2aa07a75cd4a126c14bb16e1a7f
+2026-12-11 10:56:12.714567 INFO::Fitting model to feature number 29, a009250174a6396c22cbd6d4883ace66
+2026-12-11 10:56:12.729871 INFO::Fitting model to feature number 30, f3b97a44d007c4a516573a5f19987ac2
+2026-12-11 10:56:12.745398 INFO::Fitting model to feature number 31, de17fa4e217c05126bad3d8e4a5ed1ae
+2026-12-11 10:56:12.767092 INFO::Fitting model to feature number 32, X5a1b49ed2eeb1f595a07330646fa90d6
+2026-12-11 10:56:12.782322 INFO::Fitting model to feature number 33, X592ffedf7f7221039afc844b2f4fdc66
+2026-12-11 10:56:12.797635 INFO::Fitting model to feature number 34, X7196309e808ea0a0343569ba13b6475a
+2026-12-11 10:56:12.813004 INFO::Fitting model to feature number 35, fc4f1910689e1f8d5f98a11f522acb7b
+2026-12-11 10:56:12.828548 INFO::Fitting model to feature number 36, X6db1ecacf0a9069bdc3769d566e6bc14
+2026-12-11 10:56:12.844039 INFO::Fitting model to feature number 37, X411b1a6f2df76cafb02680de95e8ccbf
+2026-12-11 10:56:12.859977 INFO::Fitting model to feature number 38, X2cabbe9e8a6f88d2831ac023efe4cc59
+2026-12-11 10:56:12.87842 INFO::Fitting model to feature number 39, X8f20e8d05e62fad83c0accad82df42af
+2026-12-11 10:56:12.893857 INFO::Fitting model to feature number 40, X4080fc5501b77fa7027f0f557efe0fab
+2026-12-11 10:56:12.909448 INFO::Fitting model to feature number 41, X3b3279e106d3a861d1121ac94b3ff08e
+2026-12-11 10:56:12.925064 INFO::Fitting model to feature number 42, X854c977227dcad9f6e0f0af6255ec349
+2026-12-11 10:56:12.940559 INFO::Fitting model to feature number 43, X66d3bf1e99e38f8dec7af0f72e64f335
+2026-12-11 10:56:12.956189 INFO::Fitting model to feature number 44, X73519edee336f9786d0e65d99b7eada2
+2026-12-11 10:56:12.977438 INFO::Fitting model to feature number 45, c9bb97dc7d8c263ffdf90f4a4f4de4dc
+2026-12-11 10:56:12.992655 INFO::Fitting model to feature number 46, cb71c522249f3d076c7b9f2c5edb629f
+2026-12-11 10:56:13.008046 INFO::Fitting model to feature number 47, X8a88f51fbbd1cf4036edce693eabc86a
+2026-12-11 10:56:13.02341 INFO::Fitting model to feature number 48, X43577e578520b2867697731105874b5d
+2026-12-11 10:56:13.044624 INFO::Fitting model to feature number 49, X026322b3b8718764dae37e6324db719c
+2026-12-11 10:56:13.090422 INFO::Fitting model to feature number 50, f773225220a5378c11e68e7e2d2febe2
+2026-12-11 10:56:13.147977 INFO::Fitting model to feature number 51, e7cdeeaa44dc2bdd46569cf6c57dace6
+2026-12-11 10:56:13.175413 INFO::Fitting model to feature number 52, X2c3a4f56eede5122206b44f27ceb8b57
+2026-12-11 10:56:13.220906 INFO::Fitting model to feature number 53, X821f41a7282e6bb21a9a11e3eb1c351b
+2026-12-11 10:56:13.242892 INFO::Fitting model to feature number 54, X904398d6601dd776a7c9a42ac7cf4cd8
+2026-12-11 10:56:13.261238 INFO::Fitting model to feature number 55, X46a9bce4deb54b24813583e0f9fb9cca
+2026-12-11 10:56:13.279009 INFO::Fitting model to feature number 56, X67dabcca2b2e37bedc0505eb9112c387
+2026-12-11 10:56:13.297928 INFO::Fitting model to feature number 57, X694dd510053de612f7339e2747acd98a
+2026-12-11 10:56:13.321721 INFO::Fitting model to feature number 58, X5c9de3df536326207732a7f75cfdb999
+2026-12-11 10:56:13.339955 INFO::Fitting model to feature number 59, d0b02d08734bda73b7c53f4164fedc19
+2026-12-11 10:56:13.35723 INFO::Fitting model to feature number 60, b37311b5d8a8d0b509331ba12f1fe5eb
+2026-12-11 10:56:13.374565 INFO::Fitting model to feature number 61, X1da924f9f1a5eb197f18c98773c2f0c9
+2026-12-11 10:56:13.390311 INFO::Fitting model to feature number 62, X1188c1b5a5140c35de894313d9ccf8d9
+2026-12-11 10:56:13.405891 INFO::Fitting model to feature number 63, d5b22a367668019c66d346e758f7a1ee
+2026-12-11 10:56:13.42195 INFO::Fitting model to feature number 64, X3b5f8db9835e4d85d69155b8ca5ff501
+2026-12-11 10:56:13.437769 INFO::Fitting model to feature number 65, f7740fb251b4636f610015fdb43d2c80
+2026-12-11 10:56:13.45329 INFO::Fitting model to feature number 66, X3f539434775a56620993cbccf2d98e16
+2026-12-11 10:56:13.468743 INFO::Fitting model to feature number 67, f54c94ed6901807823dcb725d30dc91f
+2026-12-11 10:56:13.484104 INFO::Fitting model to feature number 68, X92f0b3cf53e4c5c532d9bfd4cee8e2f9
+2026-12-11 10:56:13.500223 INFO::Fitting model to feature number 69, X30e56f85621ef5f9b9eb7f743a2e6516
+2026-12-11 10:56:13.516081 INFO::Fitting model to feature number 70, X8479c5090e759d6b0f74da1bd0933311
+2026-12-11 10:56:13.537252 INFO::Fitting model to feature number 71, ff6a1a59ac7ce80d358b3a2a60112c35
+2026-12-11 10:56:13.55281 INFO::Fitting model to feature number 72, dd529174080cebdb024f3e4d9bdd445d
+2026-12-11 10:56:13.568592 INFO::Fitting model to feature number 73, f5e7b0432a0779c0c404e9453474c530
+2026-12-11 10:56:13.583883 INFO::Fitting model to feature number 74, cd1032dccdcdadb3b177b8bfd184fe52
+2026-12-11 10:56:13.598754 INFO::Fitting model to feature number 75, X3ac588b0a9ed2cfd00a52eec1594b042
+2026-12-11 10:56:13.614249 INFO::Fitting model to feature number 76, db7289690f70cc3fe5dd7f6a68dec65b
+2026-12-11 10:56:13.629147 INFO::Fitting model to feature number 77, X7d64677a29ebe5c57f9e95558cea9241
+2026-12-11 10:56:13.644834 INFO::Fitting model to feature number 78, X8f87b6d3b41b893651a55958f4c1391e
+2026-12-11 10:56:13.667482 INFO::Counting total values for each feature
+2026-12-11 10:56:13.672532 INFO::Writing filtered data to file ../Result/taxa/maaslin2/All_Age_group_Genus/features/filtered_data.tsv
+2026-12-11 10:56:13.678299 INFO::Writing filtered, normalized data to file ../Result/taxa/maaslin2/All_Age_group_Genus/features/filtered_data_norm.tsv
+2026-12-11 10:56:13.685286 INFO::Writing filtered, normalized, transformed data to file ../Result/taxa/maaslin2/All_Age_group_Genus/features/filtered_data_norm_transformed.tsv
+2026-12-11 10:56:13.694229 WARNING::Deleting existing residuals file: ../Result/taxa/maaslin2/All_Age_group_Genus/fits/residuals.rds
+2026-12-11 10:56:13.694593 INFO::Writing residuals to file ../Result/taxa/maaslin2/All_Age_group_Genus/fits/residuals.rds
+2026-12-11 10:56:13.699462 WARNING::Deleting existing fitted file: ../Result/taxa/maaslin2/All_Age_group_Genus/fits/fitted.rds
+2026-12-11 10:56:13.699725 INFO::Writing fitted values to file ../Result/taxa/maaslin2/All_Age_group_Genus/fits/fitted.rds
+2026-12-11 10:56:13.704118 WARNING::Deleting existing ranef file: ../Result/taxa/maaslin2/All_Age_group_Genus/fits/ranef.rds
+2026-12-11 10:56:13.70438 INFO::Writing extracted random effects to file ../Result/taxa/maaslin2/All_Age_group_Genus/fits/ranef.rds
+2026-12-11 10:56:13.705674 INFO::Writing all results to file (ordered by increasing q-values): ../Result/taxa/maaslin2/All_Age_group_Genus/all_results.tsv
+2026-12-11 10:56:13.707303 INFO::Writing the significant results (those which are less than or equal to the threshold of 0.100000 ) to file (ordered by increasing q-values): ../Result/taxa/maaslin2/All_Age_group_Genus/significant_results.tsv
+2026-12-11 10:56:14.924534 WARNING::Input is a matrix, passing through as.data.frame() .
