@@ -9,4 +9,4 @@ R scripts for analyzing microbiota, cytokines, hormones, transcriptome, adipose 
 | Result/ | All results | 
 
 # Requirements
-Analyses were run on R v.4.5.2. Main packages include tidyverse, phyloseq, vegan, Maaslin2, DESeq2, org.Mm.eg.db, GO.db, fgsea, lme4, lmertest, emmeans, and rstatix.
+Analyses were run on R v.4.5.2. Main packages include tidyverse, phyloseq, vegan, Maaslin2, DESeq2, org.Mm.eg.db, fgsea, lme4, lmertest, emmeans, and rstatix.
