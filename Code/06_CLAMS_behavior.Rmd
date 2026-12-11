@@ -1,0 +1,353 @@
+---
+title: "06_CLAMS_behavior"
+output: html_document
+date: "2026-12-10"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## load packages
+```{r}
+library(grid)
+library(gridExtra)
+library(gtable)
+library(ggrepel)
+library(rlist)
+library(ggpubr)
+library(readxl)
+library(rstatix)
+library(ggpattern)
+library(patchwork)
+library(tidyverse)
+library(lme4)
+library(lmerTest)
+library(emmeans)
+library(afex)
+```
+
+## CLAMS
+```{r}
+load("../Data/general_data.RData")
+load("../Data/CLAMS.RData") #"NA" = outlier value 
+
+hourly <- function(df, tt, sex){
+  model <- lmer(Value ~ Birthmode * Hour + (1 | Litter), data = df, REML = T)
+  anova(model)
+  emm <- emmeans(model, ~ Birthmode | Hour)
+  tukey_results <- pairs(emm, adjust = "tukey") %>% as.data.frame()
+  
+  summary_data <- df %>%
+    group_by(Hour, Birthmode) %>%
+    dplyr::summarise(n = sum(!is.na(Value)), mean = mean(Value, na.rm = TRUE),
+                     sd = sd(Value, na.rm = TRUE), sem = sd / sqrt(n),
+                     .groups = "drop") %>% 
+    mutate(Hour = as.numeric(as.character(Hour)))
+  
+  sig_pairs <- tukey_results %>%
+    mutate(sig = case_when(p.value < 0.05 & contrast == "CS - VF" ~ "A",
+                           p.value < 0.05 & contrast == "CSR - VF" ~ "B",
+                           p.value < 0.05 & contrast == "CS - CSR" ~ "C",
+                           TRUE ~ "")) %>%
+    group_by(Hour) %>% 
+    dplyr::summarize(sig_lab = paste(sig, collapse = "\n")) %>% ungroup() %>% 
+    mutate(Hour = as.numeric(as.character(Hour)),
+           sig_lab = str_replace(sig_lab, "\n\n", "\n"))
+  
+  max <- summary_data  %>% mutate(max = mean + sem) %>% 
+    group_by(Hour) %>% 
+    dplyr::summarise(max = max(max)) %>% ungroup() %>% 
+    mutate(Hour = as.numeric(as.character(Hour))) %>% 
+    left_join(sig_pairs, by = c("Hour"))
+    
+  y_max <- max(summary_data$mean + summary_data$sd)*1.1
+  y_min <- 0
+  if(tt=="RER"){y_min = 0.8}
+  if(tt == "V.O2"){
+    ylab = expression(bold(V.O[2] (ml/min/kg)))
+  }else if(tt == "V.CO2"){
+    ylab = expression(bold(V.CO[2] (ml/min/kg)))
+  }else if(tt == "RER"){
+    ylab = expression(bold(RER (VCO[2]/VO[2])))
+  }else if(tt == "Heat"){
+    ylab = "Heat (kCal/hr)"
+  }else if(tt == "X total"){
+    ylab = "X total (counts)"
+  }else if(tt == "Wheel"){
+    ylab = "Wheel Counts"
+  }else if(tt == "Water Intake"){
+    ylab = "Water intake (g/h)"
+  }else{
+    ylab = tt
+  }
+  
+  g <- ggplot(summary_data, aes(x = as.numeric(as.character(Hour)), y = mean, group = Birthmode)) +
+    geom_point(aes(color = Birthmode)) +
+    geom_line(aes(color = Birthmode)) +
+    geom_errorbar(aes(ymin = mean - sem, ymax = mean + sem, color = Birthmode), width = 0.1) +
+    geom_text(data = max, aes(x = Hour, y = max, label = sig_lab), vjust = -0.25, hjust = 0.5, 
+              size = 10, size.unit = "pt", inherit.aes = FALSE) +
+    geom_segment(data = data.frame(Hour = c(0,19), mean = c(y_min, y_min), T2 = c(7,24)), 
+                   aes(x=Hour, xend=T2, y=mean, yend=mean),
+                   linewidth = 2, inherit.aes = FALSE) + 
+    scale_x_continuous(breaks = seq(0,23, by = 2)) + 
+    labs(x = "Hour", y = ylab, title = sex) +
+    theme_classic() + theme(aspect.ratio = 1,
+                              panel.background = element_rect(fill = NA),
+                              plot.title = element_text(size=14,color="black",face='bold',hjust=0.5),
+                              axis.title = element_text(size=12,color="black",face='bold'),
+                              axis.title.y = element_text(size=12,color="black",face='bold'),
+                              axis.text.x = element_text(size=12,color="black"),
+                              axis.text.y = element_text(size=12,color="black"),
+                              legend.text = element_text(size=12,color="black",face='bold'),
+                              legend.title = element_text(size=12,color="black",face='bold')) 
+  return(g)
+}
+
+dn <- function(df, tt, sex){
+  model <- lm(Value ~ DN * Birthmode, data = df)
+  emm <- emmeans(model, ~ Birthmode | DN)
+  
+  summary_data <- df %>%
+    group_by(DN, Birthmode) %>%
+    dplyr::summarise(n = sum(!is.na(Value)), mean = mean(Value, na.rm = TRUE),
+                     sd = sd(Value, na.rm = TRUE), sem = sd / sqrt(n),
+                     .groups = "drop") %>% 
+    mutate(group = factor(paste(Birthmode, DN, sep = "_"),
+           levels = c("CS_Day", "CS_Night", "CSR_Day", "CSR_Night", "VF_Day", "VF_Night")))
+
+  y_max <- max(summary_data$mean + summary_data$sd)*1.1
+  y_min <- 0
+  if(tt=="RER"){y_min = 0.8
+                y_max = 1}
+  
+  pair <- emmeans::contrast(emm, method = "pairwise", adjust = "tukey") %>% 
+    as.data.frame() %>% arrange(p.value) %>% 
+    mutate(sig = case_when(p.value < 0.001 ~ "***",
+                           p.value < 0.01 ~ "**",
+                           p.value < 0.05 ~ "*",
+                           TRUE ~ "ns"),
+           group1 = paste0(str_split_i(contrast, pattern = " - ", i = 1),"_",DN),
+           group2 = paste0(str_split_i(contrast, pattern = " - ", i = 2),"_",DN),
+           y.position = ifelse(sig=="ns", NA, (y_max - 0.03*y_max*row_number()))) %>% 
+    rename("p.signif" = "sig")
+    
+  if(tt == "V.O2"){
+    ylab = expression(bold(V.O[2] (ml/min/kg)))
+  }else if(tt == "V.CO2"){
+    ylab = expression(bold(V.CO[2] (ml/min/kg)))
+  }else if(tt == "RER"){
+    ylab = expression(bold(RER (VCO[2]/VO[2])))
+  }else if(tt == "Heat"){
+    ylab = "Heat (kCal/hr)"
+  }else if(tt == "X total"){
+    ylab = "X total (counts)"
+  }else if(tt == "Wheel"){
+    ylab = "Wheel Counts"
+  }else if(tt == "Water Intake"){
+    ylab = "Water intake (g/h)"
+  }else{
+    ylab = tt
+  }
+  
+    g <- ggplot(summary_data, aes(group, mean)) + 
+      geom_col(aes(fill = Birthmode), width = 0.7) +
+      geom_col_pattern(aes(pattern = DN, fill = Birthmode), color = "black",
+                   pattern_spacing = 0.01, pattern_density = 0.01, pattern_fill = "black") + 
+      scale_pattern_manual(values=c('none', 'stripe'), guide = "none") + 
+      geom_errorbar(aes(ymin = mean, ymax = mean + sem), 
+                    position = position_dodge2(width = 0.5, padding = 0.5)) +
+      scale_color_manual(values = BirthMode_color) + 
+      scale_x_discrete(labels = function(x) {sub(".*_", "", x)}) + 
+      scale_y_continuous(n.breaks = 6, limits = c(y_min, y_max), expand = c(0,0)) +
+      geom_text(aes(label = n), y = 0, vjust = -0.5, color = "white", size = 5) +
+      labs(x = "", y = ylab, title = sex) + 
+      guides(fill = guide_legend(override.aes = list(pattern = c("none", "none", "none")))) +
+      theme_classic() + theme(aspect.ratio = 1,
+                              panel.background = element_rect(fill = NA),
+                              plot.title = element_text(size=14,color="black",face='bold',hjust=0.5),
+                              axis.title = element_text(size=12,color="black",face='bold'),
+                              axis.title.y = element_text(size=12,color="black",face='bold'),
+                              axis.text.x = element_text(size=12,color="black", hjust = 0.4),
+                              axis.text.y = element_text(size=12,color="black"),
+                              legend.text = element_text(size=12,color="black",face='bold'),
+                              legend.title = element_text(size=12,color="black",face='bold'))
+    if(tt == "RER"){
+      g <- g + scale_y_continuous(n.breaks = 6, expand = c(0, 0)) +
+        coord_cartesian(ylim = c(y_min, y_max)) +
+        geom_text(aes(label = n), y = y_min + 0.01 * (y_max - y_min), 
+                  vjust = -0.5, color = "white", size = 5)
+    }
+    if(sum(pair$p.signif == "ns") != 6){
+      g = g + stat_pvalue_manual(data = pair, label = "p.signif", hide.ns = TRUE, 
+                         xmin = "group1", xmax = "group2", tip.length = 0,
+                         y.position = "y.position")
+    }
+    return(g)
+}
+
+
+for(clam in c("Wheel", "X_total", "Water_Intake", "Heat", "RER", "V.CO2", "V.O2")){
+  fh <- hourly(get(paste0(clam,"_hourly_female")), clam, "Female")
+  mh <- hourly(get(paste0(clam,"_hourly_male")), clam, "Male")
+  fdn <- dn(get(paste0(clam,"_dn_female")), clam, "Female")
+  mdn <- dn(get(paste0(clam,"_dn_male")), clam, "Male")
+  
+  p <- fh + fdn +
+       mh + mdn +
+    plot_layout(guides = "collect", ncol = 2) + 
+    plot_annotation(title = "", tag_levels = 'A') & theme(plot.tag = element_text(size = 12, face = "bold"), 
+                                                          legend.position = "right")
+  ggsave(filename = paste0("../Result/CLAMS/", clam,"_hourly_dn.pdf"), 
+         device = "pdf", plot = p, width = 10, height = 10, units = "in", dpi = 300)
+}
+
+
+```
+
+## Behavior
+```{r}
+load("../Data/behavior.RData") #"NA" = outlier value 
+
+plot_behavior <- function(beh, ylab){
+
+  summary_data <- beh %>%
+  group_by(Sex, Birthmode) %>%
+  summarise(n = sum(!is.na(Value)), mean = mean(Value, na.rm = TRUE),
+            sd = sd(Value, na.rm = TRUE), sem = sd / sqrt(n),
+            .groups = "drop")
+  
+  models <- beh %>% 
+    filter(!is.na(Value)) %>%
+    group_by(Sex) %>%
+    group_map(~ lm(Value ~ Birthmode, data = .x), .keep = TRUE)
+  names(models) <- levels(beh$Sex)
+
+  pair <- beh %>%
+    filter(!is.na(Value)) %>%
+    group_by(Sex) %>%
+    group_modify(~ {
+      model <- lm(Value ~ Birthmode, data = .x)
+      emm <- emmeans(model, ~ Birthmode)
+      emmeans::contrast(emm, method = "pairwise", adjust = "tukey") %>%
+        as.data.frame()
+    }) %>% ungroup() %>%
+    arrange(Sex, p.value) %>%
+    mutate(sig = case_when(p.value < 0.0001 ~ "****",
+                           p.value < 0.001 ~ "***",
+                           p.value < 0.01 ~ "**",
+                           p.value < 0.05 ~ "*",
+                           TRUE ~ "ns"),
+           group1 = str_split_i(contrast, pattern = " - ", i = 1),
+           group2 = str_split_i(contrast, pattern = " - ", i = 2)) %>%
+    group_by(Sex) %>%
+    mutate(y_max = max(summary_data$mean[summary_data$Sex == dplyr::first(Sex)] +
+                         summary_data$sem[summary_data$Sex == dplyr::first(Sex)], na.rm = TRUE),
+          y.position = y_max * (1.10 + 0.10 * row_number())) %>%
+    ungroup() %>%
+    rename(p.signif = sig)
+  
+  g <- ggplot(summary_data, aes(x = Birthmode, y = mean, fill = Birthmode)) + 
+    geom_col(width = 0.7, color = "black") +
+    geom_errorbar(aes(ymin = mean, ymax = mean + sem), width = 0.2, color = "black",
+                  position = position_dodge(width = .75)) +
+    facet_grid(cols = vars(Sex)) +
+    scale_fill_manual(values = BirthMode_color) + 
+    scale_y_continuous(limits = c(0, max(pair$y.position, na.rm = TRUE) * 1.1), expand = c(0, 0)) +
+    geom_text(aes(label = n), y = 0, vjust = -0.5, color = "white", size = 5) +
+    labs(x = "", y = ylab) + 
+    theme_bw() + theme(aspect.ratio = 1,
+                       panel.background = element_rect(fill = NA),
+                       plot.title = element_text(size=14,color="black",face='bold',hjust=0.5),
+                       strip.text = element_text(size=12,color="black",face='bold'),
+                       axis.title.y = element_text(size=12,color="black",face='bold'),
+                       axis.text.x = element_text(size=12,color="black"),
+                       axis.text.y = element_text(size=12,color="black"),
+                       legend.text = element_text(size=12,color="black",face='bold'),
+                       legend.title = element_text(size=12,color="black",face='bold'),
+                       plot.margin = unit(c(0.5,0.5,0.5,0.5), "in"))
+  if(sum(pair$p.signif == "ns") != 6){
+    g = g + stat_pvalue_manual(data = pair, label = "p.signif", hide.ns = TRUE, 
+                       xmin = "group1", xmax = "group2", tip.length = 0,
+                       y.position = "y.position")
+  }
+  return(g)
+}
+
+#OFT: perimeter latency to first exit*, center 10cm time, rim time
+#     corner entries,percent time in center 10cm
+oft1 <- plot_behavior(oft_perimeter_latency, "Perimeter Latency\nto First Exit (s)")
+oft2 <- plot_behavior(oft_center_10_time, "Center 10cm\nTime (s)")
+oft3 <- plot_behavior(oft_rim_time, "Rim Time (s)")
+oft4 <- plot_behavior(oft_corner_entries, "Corner Entries")
+oft5 <- plot_behavior(oft_percent_center_10_time, "Percent Time\nin Center 10cm (%)")
+p <- oft1 + oft2 + oft3 + 
+     oft4 + oft5 +
+     plot_layout(guides = "collect", ncol = 2) + 
+     plot_annotation(title = "", tag_levels = 'A') & 
+  theme(plot.tag = element_text(size = 12, face = "bold"), legend.position = "right")
+  ggsave(filename = "../Result/behavior/open_field_test.pdf", 
+         device = "pdf", plot = p, width = 10, height = 10, units = "in", dpi = 300)
+
+#3 chamber: chamber object entries, chamber object time, roi object time,
+#           chamber novel mouse entries, chamber novel mouse time, roi mouse time
+c1 <- plot_behavior(chamber_object_entries, "Chamber Object\nEntries")
+c2 <- plot_behavior(chamber_object_time, "Chamber Object\nTime (s)")
+c3 <- plot_behavior(chamber_object_ROI, "ROI Object Time (s)")
+c4 <- plot_behavior(chamber_mouse_entries, "Chamber Novel\nMouse Entries")
+c5 <- plot_behavior(chamber_mouse_time, "Chamber Novel\nMouse Time (s)")
+c6 <- plot_behavior(chamber_mouse_ROI, "ROI Novel\nMouse Time (s)")
+p <- c1 + c2 + c3 +
+     c4 + c5 + c6 +
+     plot_layout(guides = "collect", ncol = 2) + 
+     plot_annotation(title = "", tag_levels = 'A') & theme(plot.tag = element_text(size = 12, face = "bold"), 
+                                                           legend.position = "right")
+  ggsave(filename = "../Result/behavior/three_chamber_test.pdf", 
+         device = "pdf", plot = p, width = 10, height = 10, units = "in", dpi = 300)
+
+#EPM: 
+epm1 <- plot_behavior(epm_percent_time_open_arms, "Percent Time\nin Open Arms (%)")
+epm2 <- plot_behavior(epm_percent_entries_open_arms, "Percent Entries\nin Open Arms (%)")
+epm3 <- plot_behavior(epm_entries_open_arms, "Open Arm Entries")
+p <- epm1 + epm2 + epm3 +
+     plot_layout(guides = "collect", ncol = 2) + 
+     plot_annotation(title = "", tag_levels = 'A') & theme(plot.tag = element_text(size = 12, face = "bold"), 
+                                                           legend.position = "right")
+  ggsave(filename = "../Result/behavior/elevated_plus_maze.pdf", 
+         device = "pdf", plot = p, width = 10, height = 10, units = "in", dpi = 300)
+
+#LDB: light zone time*, light zone latency to first exit
+ldb1 <- plot_behavior(ldb_light_time, "Light Zone Time (s)")
+ldb2 <- plot_behavior(ldb_light_latency_exit, "Light Zone Latency\nto First Exit (s)")
+p <- ldb1 + ldb2 + 
+     plot_layout(guides = "collect", ncol = 2) + 
+     plot_annotation(title = "", tag_levels = 'A') & theme(plot.tag = element_text(size = 12, face = "bold"), 
+                                                           legend.position = "right")
+  ggsave(filename = "../Result/behavior/light_dark_box.pdf", 
+         device = "pdf", plot = p, width = 10, height = 10, units = "in", dpi = 300)  
+  
+#TST: # immobile episodes, time immobile, latency to immobility
+tst1 <- plot_behavior(tst_immobile_episodes, "Number of\nImmobile Episodes")
+tst2 <- plot_behavior(tst_time_immobile, "Time Immobile (s)")
+tst3 <- plot_behavior(tst_immobility_latency, "Latency to Immobility (s)")
+p <- tst1 + tst2 + tst3 + 
+     plot_layout(guides = "collect", ncol = 2) + 
+     plot_annotation(title = "", tag_levels = 'A') & theme(plot.tag = element_text(size = 12, face = "bold"), 
+                                                           legend.position = "right")
+  ggsave(filename = "../Result/behavior/tail_suspension_test.pdf", 
+         device = "pdf", plot = p, width = 10, height = 10, units = "in", dpi = 300)  
+  
+#Sucrose: S pref day 1, S pref day 2, S pref total
+s1 <- plot_behavior(sucrose_day1, "Day 1 Sucrose\nPreference (%)")
+s2 <- plot_behavior(sucrose_day2, "Day 2 Sucrose\nPreference (%)")
+s3 <- plot_behavior(sucrose_total, "Total Sucrose\nPreference (%)")
+p <- s1 + s2 + s3 + 
+     plot_layout(guides = "collect", ncol = 2) + 
+     plot_annotation(title = "", tag_levels = 'A') & theme(plot.tag = element_text(size = 12, face = "bold"), 
+                                                           legend.position = "right")
+  ggsave(filename = "../Result/behavior/sucrose_test.pdf", 
+         device = "pdf", plot = p, width = 10, height = 10, units = "in", dpi = 300)  
+
+```
+

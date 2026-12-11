@@ -1,0 +1,116 @@
+---
+title: "02_cytokines_hormones"
+output: html_document
+date: "2026-12-09"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## load packages
+```{r cars}
+library(grid)
+library(gridExtra)
+library(gtable)
+library(ggrepel)
+library(rlist)
+library(ggpubr)
+library(readxl)
+library(rstatix)
+library(patchwork)
+library(tidyverse)
+```
+
+## Cytokines
+```{r}
+load("../Data/cytokine.RData")
+load("../Data/general_data.RData")
+
+shapiro_res <- dat %>% group_by(cytokine) %>% 
+  shapiro_test(Value) %>% 
+  mutate(pval = round(p, digits = 4))
+ 
+stat_res <- dat %>% group_by(cytokine, Sex) %>% 
+  dunn_test(Value ~ BirthMode, p.adjust.method = "holm") %>% 
+  add_xy_position(x = "BirthMode", scales = "free", fun = "mean_sd") 
+
+g_lst <- list()
+ck = "TNFa"
+for (ck in c("IFNg","IL-6","IL-22","IL-10","IL-12p70", "IL-17A","TNFa")){
+  wdat <- dat %>% filter(cytokine == ck)
+  wstat <- stat_res %>% filter(cytokine == ck) %>% filter(p.adj.signif!="ns")
+  g <- ggplot(wdat, aes(BirthMode, Value)) + 
+    geom_point(aes(color = BirthMode), position = position_jitterdodge()) + 
+    geom_boxplot(aes(fill = BirthMode, color = BirthMode),alpha = 0.5, outliers = F) + 
+    stat_pvalue_manual(data = wstat, label = "p.adj.signif", tip.length = 0, hide.ns = TRUE) +
+    scale_color_manual(values = BirthMode_color, aesthetics = c("colour","fill")) +
+    labs(x = "", y = paste0(ck, " pg/mL"), title = ck) +
+    facet_grid(.~Sex, labeller = labeller(Sex = Sex_labs)) + 
+    guides(colour = "none", fill = "none") +
+    theme_bw() + theme(aspect.ratio = 1,
+                       panel.background = element_rect(fill = NA),
+                       plot.title = element_text(size=14,color="black",face='bold',hjust=0.5),
+                       strip.text = element_text(size=12,color="black",face='bold'),
+                       axis.title.y = element_text(size=12,color="black",face='bold'),
+                       axis.text.x = element_text(size=12,color="black",face='bold'),
+                       axis.text.y = element_text(size=12,color="black",face='bold'),
+                       legend.text = element_text(size=12,color="black",face='bold'),
+                       legend.title = element_text(size=12,color="black",face='bold'),
+                       plot.margin = unit(c(0.5,0.5,0.5,0.5), "in"))
+  g_lst[[ck]]<- g
+  ggsave(filename = paste0("../Result/cytokine/",ck, "_by_sex.pdf"), device = cairo_pdf, 
+         plot = g, width = 6, height = 4, units = "in", dpi = 300)
+} 
+
+```
+
+## Hormones
+```{r}
+load("/Users/aiswaryaa/Downloads/INFH_CSR/data/hormone.RData")
+
+datl <- dat %>% dplyr::select(Sample, MouseID, Sex, BirthMode, TimePointInWeeks, Ghrelin, GIP, GLP_1, Insulin, Leptin, PYY) %>% 
+  pivot_longer(cols = c(Ghrelin, GIP, GLP_1, Insulin, Leptin, PYY), 
+               values_to = "Value", names_to = "hormone")
+
+shapiro_res <- datl %>% group_by(hormone) %>% 
+  shapiro_test(Value) %>% 
+  mutate(pval = round(p, digits = 4))
+
+stat_res <- datl %>% group_by(hormone, Sex, TimePointInWeeks) %>% 
+  kruskal_test(Value ~ BirthMode)
+
+stat_res2 <- datl %>% group_by(hormone, Sex, TimePointInWeeks) %>% 
+  dunn_test(Value ~ BirthMode, p.adjust.method = "holm") %>% 
+  add_xy_position(x = "BirthMode", scales = "free", fun = "mean_sd") 
+
+g_lst <- list()
+hm = "Ghrelin"
+for (hm in c("Ghrelin", "GIP", "GLP_1", "Insulin", "Leptin", "PYY")){
+  wdat <- datl %>% filter(hormone == hm) %>% mutate(TimePointInWeeks = as.character(TimePointInWeeks))
+  wstat <- stat_res2 %>% filter(hormone == hm) %>% filter(p.adj.signif!="ns")
+  g <- ggplot(wdat, aes(TimePointInWeeks, Value, color = BirthMode)) + 
+    geom_point(position = position_jitterdodge(jitter.width = 0.1, dodge.width = .8)) + 
+    geom_boxplot(aes(fill = BirthMode),position = position_dodge(.8), alpha = 0.5, outliers = F) + 
+    stat_pvalue_manual(data = wstat, label = "p.adj.signif", tip.length = 0, hide.ns = TRUE) +
+    scale_color_manual(values = BirthMode_color, aesthetics = c("colour","fill")) + 
+    scale_x_discrete(labels = c("week2", "week3", "week6")) +
+    labs(x = "", y = paste0(hm, " pg/mL"), title = hm) +
+    facet_grid(.~Sex, labeller = labeller(Sex = Sex_labs)) + 
+    theme_bw() + theme(aspect.ratio = 1,
+                       panel.background = element_rect(fill = NA),
+                       plot.title = element_text(size=14,color="black",face='bold',hjust=0.5),
+                       strip.text = element_text(size=12,color="black",face='bold'),
+                       axis.title.y = element_text(size=12,color="black",face='bold'),
+                       axis.text.x = element_text(size=12,color="black",face='bold'),
+                       axis.text.y = element_text(size=12,color="black",face='bold'),
+                       legend.text = element_text(size=12,color="black",face='bold'),
+                       legend.title = element_text(size=12,color="black",face='bold'),
+                       plot.margin = unit(c(0.5,0.5,0.5,0.5), "in"))
+  g_lst[[hm]]<- g
+  ggsave(filename = paste0("../Result/hormone/",hm, "_by_sex_age.pdf"), device = cairo_pdf, 
+         plot = g, width = 7, height = 4, units = "in", dpi = 300)
+}
+
+```
+
