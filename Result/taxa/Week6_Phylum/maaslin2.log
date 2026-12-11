@@ -1,0 +1,43 @@
+2026-12-11 10:59:37.149697 INFO::Writing function arguments to log file
+2026-12-11 10:59:37.149937 DEBUG::Function arguments
+2026-12-11 10:59:37.150036 DEBUG::Output folder: ../Result/taxa/maaslin2/Week6_Phylum
+2026-12-11 10:59:37.150133 DEBUG::Min Abundance: 0.000000
+2026-12-11 10:59:37.15022 DEBUG::Min Prevalence: 0.100000
+2026-12-11 10:59:37.150311 DEBUG::Normalization: TSS
+2026-12-11 10:59:37.150396 DEBUG::Transform: LOG
+2026-12-11 10:59:37.15048 DEBUG::Analysis method: LM
+2026-12-11 10:59:37.150564 DEBUG::Max significance: 0.100000
+2026-12-11 10:59:37.150648 DEBUG::Random effects:
+2026-12-11 10:59:37.150739 DEBUG::Fixed effects: BirthMode,Sex
+2026-12-11 10:59:37.150821 DEBUG::Correction method: BH
+2026-12-11 10:59:37.150904 DEBUG::Standardize: TRUE
+2026-12-11 10:59:37.150986 DEBUG::Cores: 4
+2026-12-11 10:59:37.151066 INFO::Verifying options selected are valid
+2026-12-11 10:59:37.151238 INFO::Determining format of input files
+2026-12-11 10:59:37.151408 INFO::Input format is data samples as rows and metadata samples as rows
+2026-12-11 10:59:37.151634 DEBUG::A total of 74 samples were found in both the data and metadata
+2026-12-11 10:59:37.151714 DEBUG::Reordering data/metadata to use same sample ordering
+2026-12-11 10:59:37.151981 INFO::Formula for fixed effects: expr ~  BirthMode + Sex
+2026-12-11 10:59:37.152288 INFO::Filter data based on min abundance and min prevalence
+2026-12-11 10:59:37.152444 INFO::Total samples in data: 74
+2026-12-11 10:59:37.152588 INFO::Min samples required with min abundance for a feature not to be filtered: 7.400000
+2026-12-11 10:59:37.152811 INFO::Total filtered features: 4
+2026-12-11 10:59:37.152968 INFO::Filtered feature names from abundance and prevalence filtering: b86ea15da80740e5f7f0305985aee440, X9ba7e9e65c3d380aeff46bf99b8fcec9, X5eb00136b8c688e7c3dd88c3de9ef157, X416f571f7ac0f9d12c08608f8d4e2c2a
+2026-12-11 10:59:37.153204 INFO::Total filtered features with variance filtering: 0
+2026-12-11 10:59:37.153366 INFO::Filtered feature names from variance filtering:
+2026-12-11 10:59:37.153516 INFO::Running selected normalization method: TSS
+2026-12-11 10:59:37.153786 INFO::Applying z-score to standardize continuous metadata
+2026-12-11 10:59:37.154479 INFO::Running selected transform method: LOG
+2026-12-11 10:59:37.154723 INFO::Running selected analysis method: LM
+2026-12-11 10:59:37.154881 INFO::Creating cluster of 4 R processes
+2026-12-11 10:59:47.631501 INFO::Counting total values for each feature
+2026-12-11 10:59:47.632574 INFO::Writing filtered data to file ../Result/taxa/maaslin2/Week6_Phylum/features/filtered_data.tsv
+2026-12-11 10:59:47.633369 INFO::Writing filtered, normalized data to file ../Result/taxa/maaslin2/Week6_Phylum/features/filtered_data_norm.tsv
+2026-12-11 10:59:47.633919 INFO::Writing filtered, normalized, transformed data to file ../Result/taxa/maaslin2/Week6_Phylum/features/filtered_data_norm_transformed.tsv
+2026-12-11 10:59:47.634703 WARNING::Deleting existing residuals file: ../Result/taxa/maaslin2/Week6_Phylum/fits/residuals.rds
+2026-12-11 10:59:47.635102 INFO::Writing residuals to file ../Result/taxa/maaslin2/Week6_Phylum/fits/residuals.rds
+2026-12-11 10:59:47.635501 WARNING::Deleting existing fitted file: ../Result/taxa/maaslin2/Week6_Phylum/fits/fitted.rds
+2026-12-11 10:59:47.635735 INFO::Writing fitted values to file ../Result/taxa/maaslin2/Week6_Phylum/fits/fitted.rds
+2026-12-11 10:59:47.636022 INFO::Writing all results to file (ordered by increasing q-values): ../Result/taxa/maaslin2/Week6_Phylum/all_results.tsv
+2026-12-11 10:59:47.636559 INFO::Writing the significant results (those which are less than or equal to the threshold of 0.100000 ) to file (ordered by increasing q-values): ../Result/taxa/maaslin2/Week6_Phylum/significant_results.tsv
+2026-12-11 10:59:47.777533 WARNING::Input is a matrix, passing through as.data.frame() .
