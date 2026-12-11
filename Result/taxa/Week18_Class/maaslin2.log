@@ -1,0 +1,43 @@
+2026-12-11 11:01:50.591024 INFO::Writing function arguments to log file
+2026-12-11 11:01:50.591285 DEBUG::Function arguments
+2026-12-11 11:01:50.591404 DEBUG::Output folder: ../Result/taxa/maaslin2/Week18_Class
+2026-12-11 11:01:50.591507 DEBUG::Min Abundance: 0.000000
+2026-12-11 11:01:50.591608 DEBUG::Min Prevalence: 0.100000
+2026-12-11 11:01:50.591709 DEBUG::Normalization: TSS
+2026-12-11 11:01:50.591804 DEBUG::Transform: LOG
+2026-12-11 11:01:50.591889 DEBUG::Analysis method: LM
+2026-12-11 11:01:50.59198 DEBUG::Max significance: 0.100000
+2026-12-11 11:01:50.592075 DEBUG::Random effects:
+2026-12-11 11:01:50.592178 DEBUG::Fixed effects: BirthMode,Sex
+2026-12-11 11:01:50.592274 DEBUG::Correction method: BH
+2026-12-11 11:01:50.592366 DEBUG::Standardize: TRUE
+2026-12-11 11:01:50.592461 DEBUG::Cores: 4
+2026-12-11 11:01:50.592556 INFO::Verifying options selected are valid
+2026-12-11 11:01:50.592759 INFO::Determining format of input files
+2026-12-11 11:01:50.592934 INFO::Input format is data samples as rows and metadata samples as rows
+2026-12-11 11:01:50.593205 DEBUG::A total of 45 samples were found in both the data and metadata
+2026-12-11 11:01:50.593295 DEBUG::Reordering data/metadata to use same sample ordering
+2026-12-11 11:01:50.593574 INFO::Formula for fixed effects: expr ~  BirthMode + Sex
+2026-12-11 11:01:50.59395 INFO::Filter data based on min abundance and min prevalence
+2026-12-11 11:01:50.59419 INFO::Total samples in data: 45
+2026-12-11 11:01:50.594358 INFO::Min samples required with min abundance for a feature not to be filtered: 4.500000
+2026-12-11 11:01:50.594622 INFO::Total filtered features: 7
+2026-12-11 11:01:50.594792 INFO::Filtered feature names from abundance and prevalence filtering: b86ea15da80740e5f7f0305985aee440, X9ba7e9e65c3d380aeff46bf99b8fcec9, X5eb00136b8c688e7c3dd88c3de9ef157, X416f571f7ac0f9d12c08608f8d4e2c2a, X8be1bed6bff27396daca0c3bbc37ce9a, X17cff08d86eb22ae01fa383d67290907, X66b550df6794c6a1248c0c8788acf873
+2026-12-11 11:01:50.595044 INFO::Total filtered features with variance filtering: 0
+2026-12-11 11:01:50.595204 INFO::Filtered feature names from variance filtering:
+2026-12-11 11:01:50.595351 INFO::Running selected normalization method: TSS
+2026-12-11 11:01:50.595623 INFO::Applying z-score to standardize continuous metadata
+2026-12-11 11:01:50.596446 INFO::Running selected transform method: LOG
+2026-12-11 11:01:50.596704 INFO::Running selected analysis method: LM
+2026-12-11 11:01:50.596857 INFO::Creating cluster of 4 R processes
+2026-12-11 11:02:01.139213 INFO::Counting total values for each feature
+2026-12-11 11:02:01.140462 INFO::Writing filtered data to file ../Result/taxa/maaslin2/Week18_Class/features/filtered_data.tsv
+2026-12-11 11:02:01.141229 INFO::Writing filtered, normalized data to file ../Result/taxa/maaslin2/Week18_Class/features/filtered_data_norm.tsv
+2026-12-11 11:02:01.141918 INFO::Writing filtered, normalized, transformed data to file ../Result/taxa/maaslin2/Week18_Class/features/filtered_data_norm_transformed.tsv
+2026-12-11 11:02:01.142587 WARNING::Deleting existing residuals file: ../Result/taxa/maaslin2/Week18_Class/fits/residuals.rds
+2026-12-11 11:02:01.142934 INFO::Writing residuals to file ../Result/taxa/maaslin2/Week18_Class/fits/residuals.rds
+2026-12-11 11:02:01.143347 WARNING::Deleting existing fitted file: ../Result/taxa/maaslin2/Week18_Class/fits/fitted.rds
+2026-12-11 11:02:01.14366 INFO::Writing fitted values to file ../Result/taxa/maaslin2/Week18_Class/fits/fitted.rds
+2026-12-11 11:02:01.144025 INFO::Writing all results to file (ordered by increasing q-values): ../Result/taxa/maaslin2/Week18_Class/all_results.tsv
+2026-12-11 11:02:01.144529 INFO::Writing the significant results (those which are less than or equal to the threshold of 0.100000 ) to file (ordered by increasing q-values): ../Result/taxa/maaslin2/Week18_Class/significant_results.tsv
+2026-12-11 11:02:01.404992 WARNING::Input is a matrix, passing through as.data.frame() .

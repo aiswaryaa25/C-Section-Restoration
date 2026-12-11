@@ -1,0 +1,43 @@
+2026-12-11 11:01:17.006143 INFO::Writing function arguments to log file
+2026-12-11 11:01:17.006455 DEBUG::Function arguments
+2026-12-11 11:01:17.006583 DEBUG::Output folder: ../Result/taxa/maaslin2/Week18_Genus
+2026-12-11 11:01:17.006719 DEBUG::Min Abundance: 0.000000
+2026-12-11 11:01:17.006829 DEBUG::Min Prevalence: 0.100000
+2026-12-11 11:01:17.006926 DEBUG::Normalization: TSS
+2026-12-11 11:01:17.007021 DEBUG::Transform: LOG
+2026-12-11 11:01:17.007111 DEBUG::Analysis method: LM
+2026-12-11 11:01:17.007201 DEBUG::Max significance: 0.100000
+2026-12-11 11:01:17.007295 DEBUG::Random effects:
+2026-12-11 11:01:17.007386 DEBUG::Fixed effects: BirthMode,Sex
+2026-12-11 11:01:17.007475 DEBUG::Correction method: BH
+2026-12-11 11:01:17.007566 DEBUG::Standardize: TRUE
+2026-12-11 11:01:17.007657 DEBUG::Cores: 4
+2026-12-11 11:01:17.007742 INFO::Verifying options selected are valid
+2026-12-11 11:01:17.007945 INFO::Determining format of input files
+2026-12-11 11:01:17.008124 INFO::Input format is data samples as rows and metadata samples as rows
+2026-12-11 11:01:17.008767 DEBUG::A total of 45 samples were found in both the data and metadata
+2026-12-11 11:01:17.008852 DEBUG::Reordering data/metadata to use same sample ordering
+2026-12-11 11:01:17.009408 INFO::Formula for fixed effects: expr ~  BirthMode + Sex
+2026-12-11 11:01:17.009744 INFO::Filter data based on min abundance and min prevalence
+2026-12-11 11:01:17.009916 INFO::Total samples in data: 45
+2026-12-11 11:01:17.010063 INFO::Min samples required with min abundance for a feature not to be filtered: 4.500000
+2026-12-11 11:01:17.010729 INFO::Total filtered features: 81
+2026-12-11 11:01:17.010937 INFO::Filtered feature names from abundance and prevalence filtering: X814a6491e4f2e054f75ffb9fa643f91f, ecd300e1c863e28b5276a968b0a7a1f7, X3395727f09b2b379a3b5a5bb365cc9e1, X0f8f7561bbcf9b590305c2a14134aa3c, X0fdbbedd6cef715fe7af5822ac39b371, X8acdc05e74db1de2fa6eab95838e1b14, X430b0c81f624a46567471a8af42d32a2, d0c997195ef28ff23e7465c47d5fee8a, X392a5af74669188be606dfc476f9d30d, b86ea15da80740e5f7f0305985aee440, X9ba7e9e65c3d380aeff46bf99b8fcec9, X1cdedc5e590c48596c5815727eeabbfd, eaa93796c4869688aa64c958c491f7b7, X5467dddfc6f0c07ff660f571f4d731ad, a79a4e3f08683f5af3d624c17968fe22, a3972ca1bb189ff7071539c1b025a275, dec663d82dea3909ae5203f65f13b84a, d7181de3eb7abcde7caaa287c9cb3b7c, X672880bae3f73732780448099a22a17c, be73bd3ffe87b65f9ecc554a267151d1, f818992e2373ed805e8d2888164047a3, fc0bf037c7b99b96c77dd58b4338b8e6, X22c4fb238030115f953cb782e33266e2, X5eb00136b8c688e7c3dd88c3de9ef157, X416f571f7ac0f9d12c08608f8d4e2c2a, e6ba07fa40c92acb73ba0db7249e212e, X7b8f22f8f7f8d11f7f0eda46e8fc4a20, X8be1bed6bff27396daca0c3bbc37ce9a, a1a5c057f2e6cbac03e7436b807c3dce, X418dd1b96a79666fde09d9c323eda587, X134e1c859ff430e9a868dde840931a76, X340b7b2611e289dc7f6fb993a4efd9e8, aadc2c08c0f926688ebad3ac23a787af, ee98b803266fe9747ee045faffa7f24d, afaed5b814af8fdf712ee3a2f6e146ea, a060672c5d684036c67abcb7e08c7f6d, X4d6aee40de36a6dc84c89ee12410c7dd, X656da11eeb62676ba4ab15dceeb30e79, X0ee9b88a9a8ea5c8b3b0cd26f956ec70, X5d5f6988be5f50f11092e05f4a87e8fe, X9ab7a59e0c96d954b23e5cade160dcfc, X86ae88df414b5a7e83b0165eeece4c81, f31cc594dfad2bdbae236d94d8fdd813, c8185b43be60c0306d0963c0883256b5, X17cff08d86eb22ae01fa383d67290907, X6075297080c6b17dd53eedfcb7a52289, X7cc9e88492b94217f49828a025ee9951, X587aa054941cc548428f29d9edefc3e6, ab03d864e6def3652b22b35c4ad2bded, X38a694061d639d530bfd1ce7a001d2ab, bd05e46fd6c467b7dced283ecab8cc9d, fe05a30ba9adf10af283862f5ae657d9, X6b44f80875b0a520f1a73d534bc76eba, X8d5882a8fcf3b5a5571ff59b9fcc66c4, X66b550df6794c6a1248c0c8788acf873, X37237a5cae81eff49ca762077b5992b0, X1338cfd14f57d783e0f18e351ff9de4e, dfea2cf878ce4ab4814b0aae7d958983, X6cf17c0bfdd3c53959957209c1d3acaf, aa94acc7a25ce926e6bcd07cb04e493c, X01dc67b4aef1b0b287422ca5fbb9a29d, X5a121eabb107b6aa01b31bd91c884705, a6682f6d175048a17a70894629aad458, b0100aaf21b8e8017746615e734f2a42, X7c19ccf6a8e394ddf864cecdc2a1bad3, X4425490b13fa808c902df21d16590dd4, X845dcb18f4054a89a6786f9ec980e5db, b960d525471944accf624f2d444d1341, X89fef0b5fac91eabc625b0530139833c, X796e801b1279ba8821b936a1393883d7, X7f73bc1398bd04add1a121d0314316b2, b6e52425d3ec38b0aba13d26db7cc37c, e31fe95a904f2be835cdeb5b4ac227cc, d43a73cf4b9c4fe2d4adb2ecb85fbda2, X817d85b29971b63620ae27927a4592af, b11b29184fc461b23893eb5e46fbd220, X3620e27f8bb8f093ed1070425f689a5b, X56822ebe4fd950418402cf55ebb52dc1, b9c81d884a0381524a7761512e686db4, X430dc9607f676e8267d4dc0d555b6a4c, X6e5f6ecde88226c1f9cc878df2f52750
+2026-12-11 11:01:17.011571 INFO::Total filtered features with variance filtering: 0
+2026-12-11 11:01:17.011765 INFO::Filtered feature names from variance filtering:
+2026-12-11 11:01:17.01193 INFO::Running selected normalization method: TSS
+2026-12-11 11:01:17.01236 INFO::Applying z-score to standardize continuous metadata
+2026-12-11 11:01:17.01311 INFO::Running selected transform method: LOG
+2026-12-11 11:01:17.013616 INFO::Running selected analysis method: LM
+2026-12-11 11:01:17.013781 INFO::Creating cluster of 4 R processes
+2026-12-11 11:01:27.549501 INFO::Counting total values for each feature
+2026-12-11 11:01:27.552845 INFO::Writing filtered data to file ../Result/taxa/maaslin2/Week18_Genus/features/filtered_data.tsv
+2026-12-11 11:01:27.554519 INFO::Writing filtered, normalized data to file ../Result/taxa/maaslin2/Week18_Genus/features/filtered_data_norm.tsv
+2026-12-11 11:01:27.556096 INFO::Writing filtered, normalized, transformed data to file ../Result/taxa/maaslin2/Week18_Genus/features/filtered_data_norm_transformed.tsv
+2026-12-11 11:01:27.558181 WARNING::Deleting existing residuals file: ../Result/taxa/maaslin2/Week18_Genus/fits/residuals.rds
+2026-12-11 11:01:27.558622 INFO::Writing residuals to file ../Result/taxa/maaslin2/Week18_Genus/fits/residuals.rds
+2026-12-11 11:01:27.559318 WARNING::Deleting existing fitted file: ../Result/taxa/maaslin2/Week18_Genus/fits/fitted.rds
+2026-12-11 11:01:27.559583 INFO::Writing fitted values to file ../Result/taxa/maaslin2/Week18_Genus/fits/fitted.rds
+2026-12-11 11:01:27.56002 INFO::Writing all results to file (ordered by increasing q-values): ../Result/taxa/maaslin2/Week18_Genus/all_results.tsv
+2026-12-11 11:01:27.560955 INFO::Writing the significant results (those which are less than or equal to the threshold of 0.100000 ) to file (ordered by increasing q-values): ../Result/taxa/maaslin2/Week18_Genus/significant_results.tsv
+2026-12-11 11:01:28.520746 WARNING::Input is a matrix, passing through as.data.frame() .
